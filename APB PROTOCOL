@@ -1,0 +1,93 @@
+APB Protocol Interfacing:
+
+Introduction-
+
+person 1:
+
+Let’s imagine two different problems from real life:
+The first is trying to communicate with a cow. The cow doesn’t understand human language, and we don’t understand it either. This represents a communication gap.
+The second is the 3-legged race game. Two people are tied together and try to run. If they’re not in sync, they fall or move slowly. This shows a speed mismatch between two systems.
+These two problems reflect what we face in system on chip peripherals:
+Communication mismatch between processor and peripherals.
+Speed synchronization between 0high-speed masters and slow peripherals.
+To solve this in the digital world, we use a communication protocols
+
+person 2:
+first of all what is protocol?
+A protocol is simply a set of rules used for communication — just like how we use a common language to understand each other.
+For these problems ARM (Advanced RISC machine) introduced set of protocols named AMBA for resolving the problems arise in the on chip peripherals communication.
+ ---> AMBA:
+AMBA stands for Advanced Microcontroller Bus Architecture. It includes different types of buses like:
+AXI – used for high-speed devices
+APB – used for low-speed peripherals like timers, GPIOs, and UARTs
+
+ALONG WITH BLOCK DIAGRAM
+
+
+person 3:
+APB stands for Advanced Peripheral Bus.
+It is a one of AMBA protocol used to connect slow devices like timers, GPIOs, and UARTs to the processor.
+It works on a master-slave system, where the master controls the communication, and the slave responds.
+APB is simple and low-power, which makes it perfect for devices that don’t need fast data transfer and also the devices which cannot communicate simultaneously with the processor — just reliable communication.
+So, in short, APB helps the processor talk to slower components in a clean and organized way, avoiding confusion or speed mismatch.
+
+ALONG WITH BLOCK DIAGRAM
+
+
+
+person 4: 
+
+-->Pins:
+PADDR: Address of the register we want to access
+PWDATA: Data to write to the slave
+PRDATA: Data read from the slave
+PWRITE: 1 = Write, 0 = Read
+PSELx: Selects the slave
+PENABLE: Enables the operation
+PREADY: Slave says “I’m ready”
+PSTROBE:
+PPROT:
+PSELVERR:
+
+
+
+person 5:
+
+so how does APB protocol work?
+
+APB works in 3 main states:
+-->IDLE state –
+Nothing happens here. The bus is waiting. PSEL = 0.
+
+-->SETUP state –
+The master sends the address and control signals.
+Here, PSEL = 1, PENABLE = 0, PADDR, and PWDATA are given.
+
+-->ACCESS state –
+Now the actual read or write happens.
+PENABLE = 1, and the slave sends or receives data.
+When the slave is ready, it sets PREADY = 1.
+
+or 
+
+Explain the flowchart in your own words
+
+
+person 6:
+
+Applications:
+1. Home Automation
+2. Wireless Serial communication using wireless modules like ESP-32, ESP-8266
+3. Agricultural Monitoring ( PH, Tempt, Moisture, Humidity)
+
+Conclusion:
+So looking into overall content of our project, Protocol is a Constitution in Communication systems, and without protocol building a communication network between the devices is practically impossible.
+our project is not just about coding a protocol — it’s about understanding how real systems talk to each other, and how a well-designed bus like APB makes that communication efficient and error-free.
+
+
+
+Pstrobe is dibvided into 4 segments #100
+ each segment indicates 8 bits of data transmission 
+
+
+
